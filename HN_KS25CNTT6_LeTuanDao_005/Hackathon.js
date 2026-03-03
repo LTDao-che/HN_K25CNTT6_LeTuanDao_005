@@ -128,7 +128,7 @@ function deletedEmployees(array) {
             `);
         switch (question) {
             case 1:
-                array.splice(result,1);
+                array.splice(result, 1);
                 break;
             case 2:
                 alert("nhân viên không bị xóa khỏi danh sách");
@@ -142,25 +142,51 @@ function deletedEmployees(array) {
     }
 }
 
-function sortEmployees(array){
+function sortEmployees(array) {
     let question = +prompt(`
             Bạn muốn sắp xếp theo chiều nào?
             1. Tăng dần
             2. Giàm dần
             `);
-        switch (question) {
-            case 1:
-                array = array.sort((a,b)=> a.salary - b.salary);
-                console.table(array);
-                break;
-            case 2:
-                array = array.sort((a,b)=> b.salary - a.salary);
-                console.table(array);
-                break;
-            default:
-                alert("Lựa chọn không hợp lệ, vui lòng thử lại!");
-                break;
-        }
+    switch (question) {
+        case 1:
+            array = array.sort((a, b) => a.salary - b.salary);
+            console.table(array);
+            break;
+        case 2:
+            array = array.sort((a, b) => b.salary - a.salary);
+            console.table(array);
+            break;
+        default:
+            alert("Lựa chọn không hợp lệ, vui lòng thử lại!");
+            break;
+    }
+}
+
+function totalSalaryEmployees(array) {
+    let total = array.reduce(function (acc, cur) {
+        return acc + cur.salary;
+    }, 0);
+    console.log(`Tổng lương của công ty hiện tại là: ${total}`);
+
+
+}
+
+
+function findByPositionEmployees(array) {
+
+    let employeesPosition = prompt("NHập chức vụ cần tìm");
+    validPosition = ["Developer", "Tester", "Manager", "Intern"];
+    let checkPosition = validPosition.find(function (element) {
+        return element == employeesPosition;
+    });
+    if (checkPosition) {
+        let lookEmployees = array.filter(function (element, index) {
+            return element.position === employeesPosition;
+        });
+    }
+
+
 }
 
 
@@ -197,19 +223,19 @@ function employeesManagement() {
                 updateEmployees(employees);
                 break;
             case 5:
-
+                findEmployees(employees);
                 break;
             case 6:
-
+                findByPositionEmployees(employees);
                 break;
             case 7:
-
+                totalSalaryEmployees(employees);
                 break;
             case 8:
                 sortEmployees(employees);
                 break;
             case 9:
-                
+                findBySalaryEmployees(employees);
                 break;
             default:
                 alert("Lựa chọn không hợp lệ, vui lòng thử lại!");
